@@ -1,0 +1,2 @@
+
+Running the Stygian Gambit D&D module from Keys from the Golden Vault, Hipsters and Dragons suggested an improvement on the mechanics for the race track: https://www.hipstersanddragons.com/running-the-stygian-gambit/#The_Rat_Race. I didn't want to be rolling nine d20s and adjusting each and keeping track of which was which, so this is a web page to simulate it. Mostly built in 30 minutes with GitHub Copilot.

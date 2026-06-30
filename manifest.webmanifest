@@ -1,0 +1,18 @@
+{
+  "name": "Rat Racer",
+  "short_name": "Rat Racer",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f1e5",
+  "theme_color": "#1b1f3b",
+  "description": "Underworld Casino Rat Racer.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

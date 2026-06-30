@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rat Racer icon">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#1b1f3b" />
+      <stop offset="100%" stop-color="#2b2f58" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#bg)" />
+  <circle cx="186" cy="206" r="58" fill="#da4f2a" />
+  <circle cx="326" cy="206" r="58" fill="#129490" />
+  <text x="256" y="330" text-anchor="middle" font-size="180" font-family="Avenir Next, Futura, sans-serif" font-weight="700" fill="#fff7dd">d20</text>
+</svg>

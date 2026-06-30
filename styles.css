@@ -1,0 +1,279 @@
+:root {
+  --bg: #f7f2e9;
+  --ink: #1b1f3b;
+  --muted: #5c647a;
+  --accent: #da4f2a;
+  --accent-2: #129490;
+  --surface: rgba(255, 255, 255, 0.72);
+  --line: rgba(27, 31, 59, 0.14);
+  --shadow: 0 18px 38px rgba(27, 31, 59, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Avenir Next", "Futura", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, #fff7dd 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, #d7efe5 0%, transparent 36%),
+    linear-gradient(160deg, #f8f1e5 0%, #efe8dc 48%, #ede4d6 100%);
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.bg-orb-a {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  right: -20px;
+  background: rgba(218, 79, 42, 0.2);
+}
+
+.bg-orb-b {
+  width: 300px;
+  height: 300px;
+  bottom: -120px;
+  left: -80px;
+  background: rgba(18, 148, 144, 0.2);
+  animation-delay: -5s;
+}
+
+.app {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 56px max(10px, env(safe-area-inset-right))
+    calc(42px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+
+.hero {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: reveal 700ms ease forwards;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+  line-height: 1.45;
+}
+
+.panel {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  padding: 18px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: reveal 700ms ease 130ms forwards;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+thead th {
+  text-align: left;
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+  padding: 12px 10px;
+}
+
+tbody tr {
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(18, 148, 144, 0.08);
+}
+
+tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rank-cell,
+thead th:nth-child(1) {
+  width: 15%;
+  font-weight: 700;
+}
+
+.roll-cell,
+thead th:nth-child(3) {
+  width: 15%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+tbody td.fast {
+  font-style: italic;
+  color: green;
+}
+
+tbody td.slow {
+  font-weight: bold;
+  color: purple;
+}
+
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  background: linear-gradient(120deg, #1b1f3b, #2b2f58);
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  box-shadow: 0 8px 18px rgba(27, 31, 59, 0.3);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(18, 148, 144, 0.5);
+  outline-offset: 2px;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding-top: 34px;
+  }
+
+  .panel {
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+
+  thead th,
+  tbody td {
+    padding: 10px 5px;
+    font-size: 0.95rem;
+  }
+
+  button {
+    font-size: 0.98rem;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 430px) {
+  .app {
+    width: 95vw;
+    padding-top: 24px;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    line-height: 1.05;
+  }
+
+  .panel {
+    margin-top: 16px;
+    padding: 10px 8px;
+  }
+
+  thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+  }
+
+  thead th,
+  tbody td {
+    padding: 9px 4px;
+  }
+
+}
+
+@media (max-width: 375px) {
+  thead th,
+  tbody td {
+    font-size: 0.88rem;
+  }
+
+}
+
+@media (hover: none) {
+  tbody tr:hover {
+    background: transparent;
+  }
+}
